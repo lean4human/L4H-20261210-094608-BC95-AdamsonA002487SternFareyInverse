@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At indices zero and one the explicit branches return the prescribed values. The recursive branches start above one, and the odd branch uses the two smaller natural indices.",
+      "clause": "stern-sequence",
+      "conclusion": "The function adamsonA002487Stern supplies exactly the sequence value a(n) used in Adamson’s inverse relation, with the same numeric indexing and initial values.",
+      "definitions": "The conditionals set a(0)=0 and a(1)=1. For indices above one, a parity test selects the half-index or the sum of the half-index and its successor, implementing the two source recurrences.",
+      "dependencies": "The definition is self-contained natural arithmetic with parity, division and addition. It depends on no assumption of the inverse relation or on an upstream solution.",
+      "hypotheses": "The OEIS recurrence uses positive natural n for the formulas at 2n and 2n+1. The Lean definitions explicitly handle zero and one, so subsequent recursive calls concern indices above one.",
+      "nonvacuity": "The initial values determine a total sequence by decreasing recursion. In particular a(1)=1 and the source data list a(12)=2, so the sequence has the intended concrete values.",
+      "quantifiers": "NAME defines the sequence on nonnegative indices, with base values at zero and one and both recurrences for every positive n. Lean takes n in ℕ.",
+      "scope_and_credit": "The recurrence is OEIS A002487 NAME, line 131 of the archived HTML. N. J. A. Sloane is credited in the entry AUTHOR field, and Adamson is credited for the dated inverse conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial row contains both endpoints. For r=2 the first inserted mediant is (1,2). At the start of each later level k=0, and at its final new entry k=2^m-1, so the row positions remain valid.",
+      "clause": "farey-enumeration",
+      "conclusion": "The first and second projections of each listed pair are the indexed numerator A007305(r) and denominator A007306(r). They are the two coordinates at the common successor index required by the source.",
+      "definitions": "At level zero the endpoint pairs are (0,1) and (1,1). Even positions copy the preceding row, odd positions add adjacent numerator and denominator coordinates, and Nat.log 2 (r-1) locates each new mediant in the breadth-first list.",
+      "dependencies": "The Lean row construction uses coordinatewise addition and copying of valid neighboring positions. The entry definition uses Nat.log in Mathlib to locate the level. The definitions precede and are independent of the target proposition.",
+      "hypotheses": "The source A007306 link specifies the subtree in the closed interval [0,1]. The zero-based endpoint and level order are recorded in the dossier. For r≥2 the log-based offset k lies between zero and 2^m-1 and selects a valid odd position.",
+      "nonvacuity": "Both starting denominators are one and inserting a mediant adds two positive denominators. The newly inserted fractions have denominators at least two, and the provided example at r=13 is the pair (4,7).",
+      "quantifiers": "The fraction index r ranges over all natural numbers beginning at zero. The full row at level m has valid positions from zero to 2^m, with all odd positions of the refined row listed from left to right.",
+      "scope_and_credit": "The A007305 and A007306 link titles in source HTML line 318 and the archived dossier identify the two sequences. The dossier specifies the enumeration convention used in the frozen manuscript and fixed upstream definitions at lines 48–71.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required n is one, where the entry at r=2 is 1/2 and a(1)=1. The excluded n=0 would refer to the initial endpoint at r=1 of denominator one. All later levels and their edges are covered by the universal binder.",
+      "clause": "positive-index-congruence",
+      "conclusion": "Congruence a(n)p_(n+1)≡1 modulo q_(n+1) is exactly equality of the two natural remainders in wishpool_target_prop. The given example is the same source instance, since a(12)=2 and 2·4 has remainder one modulo seven.",
+      "definitions": "The product uses a(n) and the numerator at n+1. The modulus is the denominator at that very same index n+1. Lean applies the Stern function and both Farey coordinate projections with exactly these indices.",
+      "dependencies": "The target imports Mathlib natural logarithm and arithmetic tactics and defines its own sequences. The solution cites the fixed upstream result whose six renamed definitions and universal remainder statement match the target verbatim after renaming.",
+      "hypotheses": "Positivity of n is the sole quantified hypothesis beyond the independently defined sequences. Because n+1≥2, the selected fraction is a new mediant with positive denominator at least two.",
+      "nonvacuity": "The positive n domain includes one and twelve. The fraction definitions give genuine positive moduli, and the source example at twelve fixes the orientation of numerator and denominator.",
+      "quantifiers": "Adamson’s comment proposes the identity for the sequence index n, and Epstein’s follow-up explicitly specifies n≥1. The frozen target quantifies universally over ℕ with 0<n, without a finite upper limit.",
+      "scope_and_credit": "Gary W. Adamson posed the relation in OEIS A002487 COMMENTS on 2023-12-18, archived HTML line 318. Andrew R. Epstein’s 2026-09-21 comment at line 320 credits the congruence and an additional range for the inverse representative. The frozen obligation is the congruence, and the additional bound is acknowledged in prior credit. TrureTuring’s fixed theorem proves the congruence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1ad29811684e2b5b34a374ff5cc70016f2192f46c17eef813f50d98fdede121f",
+  "repository": "lean4human/L4H-20261210-094608-BC95-AdamsonA002487SternFareyInverse",
+  "reviewer_operation": "site-review-Q0yiMMAkj4LwYyUwddDB-zCsQiLFmhIuc20J58BCeGA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three anchored clauses cover the defining Stern recurrence, the entire numerator and denominator enumeration convention, and Adamson’s universal positive-index congruence including the original example. Archived OEIS A002487 NAME line 131, COMMENTS lines 318 and 320, and the dossier’s A007305/A007306 definitions fix the objects, offsets and domain. The decoded bilingual publication fields agree with frozen README and the identical frozen target digest. Epstein’s stronger representative range and the other independent conjectures have been accounted for as separately attributed results or questions.",
+  "source_digest": "f72288786173bb3dd48ca1106a84b19e62d21ed974eb7c3131cc4758a2205264",
+  "target_id": "proposition"
+}
