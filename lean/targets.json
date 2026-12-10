@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094608-BC95-AdamsonA002487SternFareyInverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, show that the Stern value $a(n)$ represents the multiplicative inverse of $p_{n+1}$ modulo $q_{n+1}$. In other words, prove\n$$\na(n)\\,p_{n+1}\\equiv 1\\pmod{q_{n+1}}.\n$$\nFor example, $a(12)=2$ and $p_{13}/q_{13}=4/7$, so $2\\cdot 4\\equiv 1\\pmod{7}$.",
+          "title": "Adamson’s modular inverse conjecture for Stern’s diatomic sequence and the Stern–Brocot tree",
+          "value": "The congruence computes a modular inverse for each new Stern–Brocot numerator directly from the Stern sequence at the preceding index."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，Stern 数列的值 $a(n)$ 都代表 $p_{n+1}$ 模 $q_{n+1}$ 的乘法逆元，即\n$$\na(n)\\,p_{n+1}\\equiv 1\\pmod{q_{n+1}}.\n$$\n例如，$a(12)=2$，$p_{13}/q_{13}=4/7$，因而 $2\\cdot 4\\equiv 1\\pmod{7}$。",
+          "title": "Adamson 关于 Stern 双原子数列与 Stern–Brocot 树的模逆元猜想",
+          "value": "该同余直接用前一项的 Stern 数列值求出每个新出现的 Stern–Brocot 分数的分子模分母的逆元。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gary W. Adamson"
+        ],
+        "locator": "OEIS A002487, COMMENTS, Gary W. Adamson’s 18 December 2023 note beginning “It appears that a(n) is equal to the multiplicative inverse of”, with the example at n = 12.",
+        "path": "README.md",
+        "prior_credit": "Gary W. Adamson proposed the relation in 2023. Andrew R. Epstein’s 2026 note records the divisibility for every $n\\ge 1$ and the bound $1\\le a(n)<q_{n+1}$, with a linked written proof. TrureTuring contributors formalized the congruence for all positive indices in the cited Lean theorem.",
+        "revision": "269600b909eb76aa6d29f0afe30ad23124cdbd9e",
+        "sha256": "f72288786173bb3dd48ca1106a84b19e62d21ed974eb7c3131cc4758a2205264"
+      },
+      "state": "preparing",
+      "target_digest": "21e833e78ffd7fa48d4a5a2a541e16c50ab343ad82ce6116d69c575311dd95a9"
+    }
+  }
 }
