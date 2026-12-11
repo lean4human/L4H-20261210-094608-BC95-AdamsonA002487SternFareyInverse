@@ -24,6 +24,30 @@
           "value": "该同余直接用前一项的 Stern 数列值求出每个新出现的 Stern–Brocot 分数的分子模分母的逆元。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence includes explicit initial values zero and one. The fraction enumeration includes its two endpoints, while the target starts at n=1 with entry 2 equal to 1/2. The level offset selects valid odd row positions.",
+        "correspondence": {
+          "conclusion": "The congruence of the product of Stern a(n) and A007305(n+1) to one modulo A007306(n+1) is the target equality of natural remainders.",
+          "correspondence": "The actual decoded bilingual statement and assumptions match the mathematical contents of frozen README and Target.lean. All six renamed upstream definitions and the conclusion at lines 131–132 have literal structural correspondence.",
+          "definitions": "The source sequence recurrence and A007305/A007306 numerator/denominator convention match the six natural-valued definitions in the frozen Lean file. The dossier records the zero-based, left-to-right level listing.",
+          "hypotheses": "The source is interpreted for positive natural indices, explicitly confirmed by the later Epstein comment. The Lean target uses ∀ n : ℕ, 0 < n → and the fractions are defined over the closed unit interval subtree.",
+          "reviewer": "site-review-Q0yiMMAkj4LwYyUwddDB-zCsQiLFmhIuc20J58BCeGA",
+          "scope": "All positive indices of Adamson’s single conjecture are included. Epstein’s separately stated bound for the representative is credited as an additional result. Other questions in A002487 have independent source coordinates and obligations.",
+          "source_statement": "OEIS A002487 NAME and Gary W. Adamson’s 18 December 2023 COMMENTS entry at archived HTML lines 131 and 318, with Andrew R. Epstein’s 21 September 2026 clarification at line 320."
+        },
+        "dependencies": "The frozen target uses Mathlib.Data.Nat.Log and Mathlib.Tactic.Linarith plus its own definitions. The proposed proof imports the upstream theorem at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "domains": "Index and coordinate types are natural numbers. The fraction listing begins at index zero with 0/1 and then 1/1, and new fractions belong to the Stern–Brocot subtree in [0,1].",
+        "evidence": {
+          "audit_sha256": "ee20eb57e7e198a08bc30c37e73cd8f044044c3a44381ed8334f27127b76e290",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1ad29811684e2b5b34a374ff5cc70016f2192f46c17eef813f50d98fdede121f"
+        },
+        "nonvacuity": "The recursively defined Stern and Farey objects exist at every natural index, and each new mediant has positive denominator. The source example at index twelve provides a concrete instance of the quantified domain.",
+        "preparer": "site-publication-269600b909eb76aa6d29f0afe30ad23124cdbd9e",
+        "reviewer": "site-review-Q0yiMMAkj4LwYyUwddDB-zCsQiLFmhIuc20J58BCeGA",
+        "source_sha256": "f72288786173bb3dd48ca1106a84b19e62d21ed974eb7c3131cc4758a2205264",
+        "target_digest": "21e833e78ffd7fa48d4a5a2a541e16c50ab343ad82ce6116d69c575311dd95a9"
+      },
       "source": {
         "authors": [
           "Gary W. Adamson"
@@ -34,7 +58,7 @@
         "revision": "269600b909eb76aa6d29f0afe30ad23124cdbd9e",
         "sha256": "f72288786173bb3dd48ca1106a84b19e62d21ed974eb7c3131cc4758a2205264"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "21e833e78ffd7fa48d4a5a2a541e16c50ab343ad82ce6116d69c575311dd95a9"
     }
   }

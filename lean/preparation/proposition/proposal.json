@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be Stern’s diatomic sequence (OEIS A002487), with $a(0)=0$, $a(1)=1$, $a(2n)=a(n)$ and $a(2n+1)=a(n)+a(n+1)$ for $n>0$.",
+      "id": "stern-sequence",
+      "lean_fragment": "def adamsonA002487Stern (n : ℕ) : ℕ :=\n  if n = 0 then 0\n  else if n = 1 then 1\n  else if n % 2 = 0 then adamsonA002487Stern (n / 2)\n  else adamsonA002487Stern (n / 2) + adamsonA002487Stern (n / 2 + 1)\ntermination_by n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $p_r$ and $q_r$ for the numerator and denominator at index $r$ in the Stern–Brocot tree enumeration of $[0,1]$ (OEIS A007305 and A007306). Start with $0/1$ and $1/1$ at indices $0$ and $1$. At each step, insert the mediant $(u+v)/(b+c)$ between every adjacent pair $u/b,v/c$ of the current row. Append the newly inserted fractions from left to right.",
+      "id": "farey-enumeration",
+      "lean_fragment": "def adamsonA002487Mediant (a b : ℕ × ℕ) : ℕ × ℕ := (a.1 + b.1, a.2 + b.2)\n\n/-- The full mediant row at level `m`, at positions 0 through `2^m`. -/\ndef adamsonA002487FareyRow : ℕ → ℕ → ℕ × ℕ\n  | 0, j => if j = 0 then (0, 1) else (1, 1)\n  | m + 1, j =>\n    if j % 2 = 0 then adamsonA002487FareyRow m (j / 2)\n    else adamsonA002487Mediant (adamsonA002487FareyRow m (j / 2)) (adamsonA002487FareyRow m (j / 2 + 1))\n\n/-- List the two endpoints first, followed by new mediants in row order. -/\ndef adamsonA002487FareyEntry (r : ℕ) : ℕ × ℕ :=\n  if r = 0 then (0, 1)\n  else if r = 1 then (1, 1)\n  else\n    let m := Nat.log 2 (r - 1)\n    let k := r - 1 - 2 ^ m\n    adamsonA002487FareyRow (m + 1) (2 * k + 1)\n\ndef adamsonA002487FareyNum (r : ℕ) : ℕ := (adamsonA002487FareyEntry r).1\n\ndef adamsonA002487FareyDen (r : ℕ) : ℕ := (adamsonA002487FareyEntry r).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, show that the Stern value $a(n)$ represents the multiplicative inverse of $p_{n+1}$ modulo $q_{n+1}$. In other words, prove\n$$\na(n)\\,p_{n+1}\\equiv 1\\pmod{q_{n+1}}.\n$$\nFor example, $a(12)=2$ and $p_{13}/q_{13}=4/7$, so $2\\cdot 4\\equiv 1\\pmod{7}$.",
+      "id": "positive-index-congruence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    adamsonA002487Stern n * adamsonA002487FareyNum (n + 1) % adamsonA002487FareyDen (n + 1) = 1 % adamsonA002487FareyDen (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-269600b909eb76aa6d29f0afe30ad23124cdbd9e",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition formalizes the congruence at every positive natural index using the exact initial values, parity recursion, coordinatewise mediant and breadth-first enumeration.",
+      "credit": "Gary W. Adamson proposed the congruence in OEIS A002487 on 18 December 2023. Andrew R. Epstein recorded the divisibility and the stronger representative bound on 21 September 2026, with his proof linked in the entry. TrureTuring contributors formalized the congruence in the fixed cited result.",
+      "motivation": "The Stern recurrence and the left-to-right level listing of the Stern–Brocot subtree give two independently defined arithmetic objects. Adamson’s conjecture links a Stern value to the modular inverse of the next numerator.",
+      "statement": "For every positive integer $n$, show that the Stern value $a(n)$ represents the multiplicative inverse of $p_{n+1}$ modulo $q_{n+1}$. In other words, prove\n$$\na(n)\\,p_{n+1}\\equiv 1\\pmod{q_{n+1}}.\n$$\nFor example, $a(12)=2$ and $p_{13}/q_{13}=4/7$, so $2\\cdot 4\\equiv 1\\pmod{7}$.",
+      "title": "Adamson’s modular inverse conjecture for Stern’s diatomic sequence and the Stern–Brocot tree"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题以相同初值、奇偶递推及分子分母分别相加的中项构造，逐层枚举分数，形式化全部正自然数下标的同余关系。",
+      "credit": "Gary W. Adamson 于 2023 年 12 月 18 日在 OEIS A002487 提出猜想。Andrew R. Epstein 于 2026 年 9 月 21 日记载该整除关系及更强的代表元范围，条目列有其证明链接。TrureTuring 贡献者在固定提交中形式化同余命题。",
+      "motivation": "Stern 数列递推与 Stern–Brocot 子树的逐层中项枚举分别给出两个独立定义的数学对象。Adamson 猜想将 Stern 数列值联系到后继编号分子的模逆元。",
+      "statement": "证明对每个正整数 $n$，Stern 数列的值 $a(n)$ 都代表 $p_{n+1}$ 模 $q_{n+1}$ 的乘法逆元，即\n$$\na(n)\\,p_{n+1}\\equiv 1\\pmod{q_{n+1}}.\n$$\n例如，$a(12)=2$，$p_{13}/q_{13}=4/7$，因而 $2\\cdot 4\\equiv 1\\pmod{7}$。",
+      "title": "Adamson 关于 Stern 双原子数列与 Stern–Brocot 树的模逆元猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094608-BC95-AdamsonA002487SternFareyInverse",
+  "review_scope": {
+    "boundary_cases": "The sequence includes explicit initial values zero and one. The fraction enumeration includes its two endpoints, while the target starts at n=1 with entry 2 equal to 1/2. The level offset selects valid odd row positions.",
+    "correspondence": {
+      "conclusion": "The congruence of the product of Stern a(n) and A007305(n+1) to one modulo A007306(n+1) is the target equality of natural remainders.",
+      "correspondence": "The actual decoded bilingual statement and assumptions match the mathematical contents of frozen README and Target.lean. All six renamed upstream definitions and the conclusion at lines 131–132 have literal structural correspondence.",
+      "definitions": "The source sequence recurrence and A007305/A007306 numerator/denominator convention match the six natural-valued definitions in the frozen Lean file. The dossier records the zero-based, left-to-right level listing.",
+      "hypotheses": "The source is interpreted for positive natural indices, explicitly confirmed by the later Epstein comment. The Lean target uses ∀ n : ℕ, 0 < n → and the fractions are defined over the closed unit interval subtree.",
+      "reviewer": "site-review-Q0yiMMAkj4LwYyUwddDB-zCsQiLFmhIuc20J58BCeGA",
+      "scope": "All positive indices of Adamson’s single conjecture are included. Epstein’s separately stated bound for the representative is credited as an additional result. Other questions in A002487 have independent source coordinates and obligations.",
+      "source_statement": "OEIS A002487 NAME and Gary W. Adamson’s 18 December 2023 COMMENTS entry at archived HTML lines 131 and 318, with Andrew R. Epstein’s 21 September 2026 clarification at line 320."
+    },
+    "dependencies": "The frozen target uses Mathlib.Data.Nat.Log and Mathlib.Tactic.Linarith plus its own definitions. The proposed proof imports the upstream theorem at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "domains": "Index and coordinate types are natural numbers. The fraction listing begins at index zero with 0/1 and then 1/1, and new fractions belong to the Stern–Brocot subtree in [0,1].",
+    "nonvacuity": "The recursively defined Stern and Farey objects exist at every natural index, and each new mediant has positive denominator. The source example at index twelve provides a concrete instance of the quantified domain.",
+    "preparer": "site-publication-269600b909eb76aa6d29f0afe30ad23124cdbd9e",
+    "reviewer": "site-review-Q0yiMMAkj4LwYyUwddDB-zCsQiLFmhIuc20J58BCeGA",
+    "source_sha256": "f72288786173bb3dd48ca1106a84b19e62d21ed974eb7c3131cc4758a2205264",
+    "target_digest": "21e833e78ffd7fa48d4a5a2a541e16c50ab343ad82ce6116d69c575311dd95a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gary W. Adamson"
+    ],
+    "locator": "OEIS A002487, COMMENTS, Gary W. Adamson’s 18 December 2023 note beginning “It appears that a(n) is equal to the multiplicative inverse of”, with the example at n = 12.",
+    "path": "README.md",
+    "prior_credit": "Gary W. Adamson proposed the relation in 2023. Andrew R. Epstein’s 2026 note records the divisibility for every $n\\ge 1$ and the bound $1\\le a(n)<q_{n+1}$, with a linked written proof. TrureTuring contributors formalized the congruence for all positive indices in the cited Lean theorem.",
+    "revision": "269600b909eb76aa6d29f0afe30ad23124cdbd9e",
+    "sha256": "f72288786173bb3dd48ca1106a84b19e62d21ed974eb7c3131cc4758a2205264"
+  },
+  "source_digest": "f72288786173bb3dd48ca1106a84b19e62d21ed974eb7c3131cc4758a2205264",
+  "sources": {
+    "README.md": {
+      "sha256": "f72288786173bb3dd48ca1106a84b19e62d21ed974eb7c3131cc4758a2205264"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Log\nimport Mathlib.Tactic.Linarith\n\n/-- Stern's diatomic sequence. -/\ndef adamsonA002487Stern (n : ℕ) : ℕ :=\n  if n = 0 then 0\n  else if n = 1 then 1\n  else if n % 2 = 0 then adamsonA002487Stern (n / 2)\n  else adamsonA002487Stern (n / 2) + adamsonA002487Stern (n / 2 + 1)\ntermination_by n\n\n/-- Add the numerator and denominator coordinates. -/\ndef adamsonA002487Mediant (a b : ℕ × ℕ) : ℕ × ℕ := (a.1 + b.1, a.2 + b.2)\n\n/-- The full mediant row at level `m`, at positions 0 through `2^m`. -/\ndef adamsonA002487FareyRow : ℕ → ℕ → ℕ × ℕ\n  | 0, j => if j = 0 then (0, 1) else (1, 1)\n  | m + 1, j =>\n    if j % 2 = 0 then adamsonA002487FareyRow m (j / 2)\n    else adamsonA002487Mediant (adamsonA002487FareyRow m (j / 2)) (adamsonA002487FareyRow m (j / 2 + 1))\n\n/-- List the two endpoints first, followed by new mediants in row order. -/\ndef adamsonA002487FareyEntry (r : ℕ) : ℕ × ℕ :=\n  if r = 0 then (0, 1)\n  else if r = 1 then (1, 1)\n  else\n    let m := Nat.log 2 (r - 1)\n    let k := r - 1 - 2 ^ m\n    adamsonA002487FareyRow (m + 1) (2 * k + 1)\n\ndef adamsonA002487FareyNum (r : ℕ) : ℕ := (adamsonA002487FareyEntry r).1\n\ndef adamsonA002487FareyDen (r : ℕ) : ℕ := (adamsonA002487FareyEntry r).2\n\n/-- Adamson's modular inverse conjecture for positive indices. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    adamsonA002487Stern n * adamsonA002487FareyNum (n + 1) % adamsonA002487FareyDen (n + 1) = 1 % adamsonA002487FareyDen (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "21e833e78ffd7fa48d4a5a2a541e16c50ab343ad82ce6116d69c575311dd95a9"
+  },
+  "target_id": "proposition"
+}
